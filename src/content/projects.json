@@ -3,8 +3,8 @@
         "slug": "creative-studio",
         "name": "Creative Studio",
         "title": "Building an ad creation and editing experience",
-        "intro": "I led the full-stack build of Creative Studio, which lets marketers create AI-generated ads and revise them for new messages and formats without starting over.",
-        "focus": "Product engineering · Design systems · AI/agentic systems",
+        "intro": "I helped shape and lead engineering for Creative Studio, where marketers generate and revise ads with AI. I designed and built key parts of the interface and contributed to the backend job tracking and application behavior that made asynchronous generation more reliable.",
+        "focus": "Product engineering · Design systems · Human-AI interaction",
         "liveWork": {
             "label": "Explore Clarvos",
             "note": null,
@@ -25,22 +25,22 @@
             },
             {
                 "label": "Scope",
-                "value": "My role covered product, design, frontend, backend, ML, and agentic systems. I worked with product and design to test workflows and the ML team to test model outputs, while owning the technical direction and contributing code through launch."
+                "value": "I worked with product and design to compare workflows and implemented substantial parts of the Next.js frontend. I contributed to backend integrations and API behavior, worked with backend and ML engineers on how generation and revision behaved in the app, and helped guide technical decisions through launch."
             }
         ],
         "keyDecisions": [
             "Keep creation and revision in one workflow so marketers can adapt an ad without starting over.",
             "Use customer feedback and quick prototypes for bigger product changes; ship smaller iterations fast and measure what happens.",
-            "Design the frontend, backend, async messaging, and AI agents as one system that preserves context and shows progress."
+            "Keep the current creative in view while an edit is running so marketers can follow its progress and know what they can do next."
         ],
         "keyTakeaways": [],
         "designSystemContribution": {
-            "paragraphs": [],
+            "paragraphs": [
+                "I continued to maintain the UI system and help define new interaction patterns while serving as Engineering Manager and Technical Lead."
+            ],
             "bullets": [
-                "Translated 3 different application-wide rebrands into a scalable component and theming system.",
-                "Defined reusable visual, component, and interaction foundations.",
-                "Established Storybook as living component documentation.",
-                "Created patterns that supported faster prototyping and more consistent implementation."
+                "Maintained reusable component and theming architecture through multiple application-wide redesigns.",
+                "Documented shared components and interaction patterns in Storybook so engineers could reuse them across features."
             ]
         },
         "steps": [],
@@ -54,12 +54,18 @@
                 "body": "Customer feedback did not stop at a product brief. I worked with our product manager and designers to decide what should change, then built those changes into the interface. We tuned the path from a first draft to specific edits in the message, visual direction, and aspect ratio."
             },
             {
-                "title": "Connect the experience to agentic systems",
-                "body": "The interface depended on the frontend, backend, async messaging, and AI/ML agents working as one product. I defined how those pieces exchanged state so users could see progress, keep their editing context, and understand where each generated result came from."
-            },
-            {
-                "title": "Own the path to production",
-                "body": "I stayed hands-on in product design, interaction design, architecture, implementation, and launch. With fewer handoffs, customer feedback could turn into working software without the original intent getting diluted along the way."
+                "title": "Engineering the experience",
+                "body": "I contributed to persistent job tracking for generation and concurrency-safe state updates so the app could report where an edit stood while it was still running. I worked on backend integrations and API behavior alongside the UI states that showed progress, kept the current creative in view, and made it clear what to do if generation failed.",
+                "subsections": [
+                    {
+                        "title": "Making AI behavior visible",
+                        "body": "I focused on the moments when the interface could help someone make a decision. Did the app need them to choose a format? Was the result ready to review? What could they change or try again? Those questions shaped what the interface said as an edit progressed."
+                    },
+                    {
+                        "title": "Engineering beyond the happy path",
+                        "body": "I contributed to backend integration tests that exercised the database through asynchronous job lifecycles and failure cases. I also contributed to Playwright end-to-end tests for the browser workflow. I worked on structured logging and observability to make failures easier to investigate."
+                    }
+                ]
             }
         ]
     },

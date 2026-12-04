@@ -47,9 +47,12 @@ const logos = {
     Elasticsearch: elasticsearch,
     'Google Maps APIs': googleMaps,
     'Adobe XD': AdobeSVG,
-    'Agentic models': Sparkles,
-    'Async messaging': Network,
-    'Full-stack tech lead': CodeXml,
+    'UI engineering': CodeXml,
+    'Application integration': Network,
+    'Human-AI interaction design': Sparkles,
+    'Asynchronous workflows': Layers,
+    'Reusable UI architecture': Layers,
+    'Testing and observability': FlaskConical,
     'UX + UI design': PenTool,
     'UX + UI design lead': PenTool,
     'Accessibility design': Accessibility,
@@ -147,13 +150,12 @@ const projectTechnologies: Partial<Record<string, (keyof typeof logos)[]>> = {
 
 const projectContributions: Partial<Record<string, (keyof typeof logos)[]>> = {
     'creative-studio': [
-        'Full-stack tech lead',
-        'Product engineering lead',
-        'Agentic models',
-        'Async messaging',
-        'UX + UI design',
-        'Design system',
-        'Component library',
+        'UI engineering',
+        'Application integration',
+        'Human-AI interaction design',
+        'Asynchronous workflows',
+        'Reusable UI architecture',
+        'Testing and observability',
     ],
     'adp-thrive': [
         'Product engineering lead',
@@ -209,7 +211,9 @@ export default function ProjectTechnologies({ slug }: { slug: string }) {
     const isCreativeStudio = slug === 'creative-studio'
     const groups: { heading: string; items: (keyof typeof logos)[] }[] = [
         {
-            heading: 'Product-engineering contribution',
+            heading: isCreativeStudio
+                ? 'Engineering focus'
+                : 'Product-engineering contribution',
             items: projectContributions[slug] ?? [],
         },
         {

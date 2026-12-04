@@ -53,6 +53,11 @@ try {
                     }
                     return {
                         refs,
+                        canonical: doc.querySelector('link[rel="canonical"]')
+                            ?.href,
+                        openGraphUrl: doc.querySelector(
+                            'meta[property="og:url"]'
+                        )?.content,
                         ids: [...doc.querySelectorAll('[id], a[name]')].flatMap(
                             (element) =>
                                 [
@@ -106,8 +111,17 @@ try {
             failures.add(`Missing generated page: ${route.filePath}`)
             continue
         }
-        for (const ref of (await documentInfo(file)).refs)
-            await check(ref, route.routePath)
+        const { refs, canonical, openGraphUrl } = await documentInfo(file)
+        const expectedUrl = new URL(route.routePath, site.siteUrl).href
+        if (canonical !== expectedUrl)
+            failures.add(
+                `${route.routePath}: unexpected canonical URL ${canonical}`
+            )
+        if (openGraphUrl !== expectedUrl)
+            failures.add(
+                `${route.routePath}: unexpected og:url ${openGraphUrl}`
+            )
+        for (const ref of refs) await check(ref, route.routePath)
     }
     // Fonts and background images can be referenced only by CSS, not page markup.
     for (const name of readdirSync(root, { recursive: true }).filter((name) =>

@@ -1,30 +1,30 @@
 [
   {
-    "category": "Product & Design",
-    "skills": "Product discovery, interaction design, usability testing, user interviews, A/B testing, product analytics, conversational interfaces, accessibility, data visualization, Figma, Sketch, Adobe XD, UserTesting"
+    "category": "UI Engineering & Design Systems",
+    "skills": "TypeScript, React, Next.js, reusable component architecture, accessibility, Storybook, frontend performance, design tokens, theming, semantic HTML, CSS, Tailwind CSS v4. Other UI tools I’ve worked with include Vue, Angular, Material UI, shadcn/ui, DaisyUI, Styled Components, Bootstrap, Quasar, Framer Motion, and Lottie."
   },
   {
-    "category": "Frontend & UI",
-    "skills": "React, Next.js, Vue, Angular, Tailwind CSS v4, Material UI, shadcn/ui, DaisyUI, Styled Components, Bootstrap, Quasar, Framer Motion, Lottie, Storybook, design systems, theming, design tokens"
+    "category": "Full-Stack & Application Architecture",
+    "skills": "tRPC, Drizzle ORM, PostgreSQL, REST API integration, Google Cloud Pub/Sub, Firebase, Cloud Firestore, Protocol Buffers, TanStack Query / React Query, React Router, Zustand, Recoil, React Context"
   },
   {
-    "category": "Data, APIs & State",
-    "skills": "PostgreSQL, Drizzle ORM, tRPC, REST APIs, Firebase, Cloud Firestore, TanStack Query / React Query, React Router, Zustand, Recoil, React Context, Protocol Buffers, Capacitor"
+    "category": "Product & UX",
+    "skills": "Product discovery, interaction design, usability testing, user interviews, A/B testing, product analytics, conversational interfaces, data visualization, Figma, Sketch, Adobe XD, UserTesting"
   },
   {
-    "category": "Leadership & AI Workflows",
-    "skills": "Engineering management, mentoring, architecture, technical discovery, epic decomposition, cross-functional delivery, AI-agent integration, AI-assisted development, custom agent skills, Jira"
+    "category": "Testing, Reliability & Observability",
+    "skills": "Vitest, Jest, React Testing Library, Playwright, Chromatic, automated PR coverage reporting, production error tracking, session replay, PostHog, Grafana, Datadog, GitHub CI/CD, Azure DevOps CI/CD"
   },
   {
-    "category": "Testing & Delivery",
-    "skills": "Vitest, Jest, React Testing Library, Chromatic, PostHog, Vite, Webpack, Git, GitHub CI/CD, Azure DevOps CI/CD, npm, Yarn, automated PR coverage reporting"
+    "category": "AI & Engineering Workflows",
+    "skills": "AI-agent integration, streaming chat, asynchronous media generation, Vertex AI, AI-assisted development, custom agent skills. I’ve contributed to AI-service configuration, prompts, and integrations in Python."
   },
   {
-    "category": "Cloud & Observability",
-    "skills": "Google Cloud Platform, Cloud Run, Vertex AI, Pub/Sub, App Engine, Grafana, Datadog, Azure DevOps and Portal"
+    "category": "Technical Leadership",
+    "skills": "Engineering management, mentoring, technical discovery, MVP definition, architecture decisions, full-stack feature ownership, breaking epics into deliverable work, project delivery with product and design, Jira"
   },
   {
-    "category": "Languages & Web",
-    "skills": "TypeScript, JavaScript, Python, Java/Spring, Go, Google Apps Script, semantic HTML, CSS, Sass, Stylus, command-line tools"
+    "category": "Languages & Platforms",
+    "skills": "JavaScript, Google Cloud Platform (Cloud Run, App Engine), Azure Portal, Vite, Webpack, Git, npm, Yarn, and command-line tools. Additional project experience with Java/Spring, Go, Google Apps Script, Capacitor, Sass, and Stylus."
   }
 ]

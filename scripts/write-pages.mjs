@@ -59,8 +59,14 @@ const structuredData = (url, name, type = 'WebPage') => ({
             name: site.name,
             url: siteUrl,
             jobTitle: site.jobTitle,
+            description: site.description,
             sameAs: [site.linkedInUrl, site.githubUrl],
             knowsAbout: [
+                'UI engineering',
+                'Frontend architecture',
+                'Design systems',
+                'TypeScript',
+                'React',
                 'Product engineering',
                 'Product discovery',
                 'User experience',
@@ -81,6 +87,7 @@ const structuredData = (url, name, type = 'WebPage') => ({
             '@id': `${url}#page`,
             url,
             name,
+            ...(url === siteUrl ? { description: site.description } : {}),
             isPartOf: { '@id': websiteId },
             ...(type === 'ProfilePage'
                 ? { mainEntity: { '@id': personId } }
@@ -98,11 +105,15 @@ const withRouteMetadata = (html, routePath, name, type) => {
 
     return html
         .replace(
-            /(<link rel="canonical" href=")[^"]*(" \/>)/,
+            /(<link\s+rel="canonical"\s+href=")[^"]*(")/,
             (_match, start, end) => `${start}${url}${end}`
         )
         .replace(
-            /(<script type="application\/ld\+json" id="structured-data">)[\s\S]*?(<\/script>)/,
+            /(<meta\s+property="og:url"\s+content=")[^"]*(")/,
+            (_match, start, end) => `${start}${url}${end}`
+        )
+        .replace(
+            /(<script\s+type="application\/ld\+json"\s+id="structured-data"\s*>)[\s\S]*?(<\/script>)/,
             (_match, start, end) => `${start}${json}${end}`
         )
 }
@@ -127,7 +138,8 @@ await writeFile(
 for (const route of routes.slice(1)) {
     const { filePath, routePath, title, description, schemaType } = route
     const file = new URL(filePath, output)
-    const pageTitle = escape(`${title} | ${site.name}`)
+    const pageTitle = `${title} | ${site.name}`
+    const escapedTitle = escape(pageTitle)
     const pageDescription = escape(description)
     const routeShell =
         filePath === 'work/creative-studio/index.html'
@@ -139,25 +151,20 @@ for (const route of routes.slice(1)) {
         withRouteMetadata(
             withPrerenderedApp(routeShell, routePath),
             routePath,
-            pageTitle.replace(/&amp;/g, '&'),
+            pageTitle,
             schemaType
         )
             .replace(
                 /<title>[^<]*<\/title>/,
-                () => `<title>${pageTitle}</title>`
+                () => `<title>${escapedTitle}</title>`
             )
             .replace(
-                /(<meta (?:name="description"|name="twitter:description"|property="og:description") content=")[^"]*(")/g,
+                /(<meta\s+(?:name="description"|name="twitter:description"|property="og:description")\s+content=")[^"]*(")/g,
                 (_match, start, end) => `${start}${pageDescription}${end}`
             )
             .replace(
-                /(<meta (?:name="twitter:title"|property="og:title") content=")[^"]*(")/g,
-                (_match, start, end) => `${start}${pageTitle}${end}`
-            )
-            .replace(
-                /(<meta property="og:url" content=")([^"]*)(")/,
-                (_match, start, siteUrl, end) =>
-                    `${start}${new URL(filePath.replace(/index\.html$/, ''), siteUrl).href}${end}`
+                /(<meta\s+(?:name="twitter:title"|property="og:title")\s+content=")[^"]*(")/g,
+                (_match, start, end) => `${start}${escapedTitle}${end}`
             )
     )
 }
