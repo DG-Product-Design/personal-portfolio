@@ -54,6 +54,8 @@
     --animate-gift-congratulations: gift-content-in 750ms ease-out 300ms
         forwards;
     --animate-gift-content: gift-content-in 500ms ease-out 350ms both;
+
+    --nav-height: 5.25rem;
 }
 
 @keyframes video-loading-label {

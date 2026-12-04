@@ -15,7 +15,7 @@ export function createSiteRoutes(projects) {
             routePath: '/about/',
             title: 'About',
             description:
-                'About David A. George, Senior Product Engineer and Design Engineerworking across product discovery, UX, experimentation, full-stack engineering, and agentic AI.',
+                'David A. George is a senior software engineer focused on UI engineering, with 13+ years across product design, full-stack development, and technical leadership.',
             schemaType: 'ProfilePage',
             includeInSitemap: true,
         },

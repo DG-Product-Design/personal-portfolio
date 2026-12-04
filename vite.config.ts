@@ -9,6 +9,8 @@ const siteTokens: Record<string, string> = {
     __SITE_URL__: site.siteUrl,
     __SITE_TITLE__: site.title,
     __SITE_DESCRIPTION__: site.description,
+    __SITE_SOCIAL_TITLE__: site.socialTitle,
+    __SITE_SOCIAL_DESCRIPTION__: site.socialDescription,
     __SITE_LINKEDIN_URL__: site.linkedInUrl,
     __SITE_GITHUB_URL__: site.githubUrl,
     __SITE_OG_IMAGE__: new URL(site.openGraphImage, site.siteUrl).href,

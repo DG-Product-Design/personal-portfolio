@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import SiteNav from '../components/SiteNav'
 import projects from '../content/projects.json'
 import criticalImages from '../content/critical-images.json'
+import site from '../content/site.json'
 import mortgagePreview from '../assets/img/case-studies/loan-app--no-bg.webp'
 
 const workPaths = [
@@ -70,12 +71,12 @@ export default function HomePage() {
             </div>
             <main id="main">
                 <section
-                    className="relative isolate"
+                    className="relative isolate h-[calc(86vh-var(--nav-height))] motion-safe:transition-all motion-safe:duration-500 motion-safe:ease-in-out 2xl:h-[calc(64vh-var(--nav-height))]"
                     aria-labelledby="home-title"
                 >
                     {/* Keep the original artwork at every viewport size. The
                         CSS mask fades all four edges without editing the asset. */}
-                    <div className="pointer-events-none absolute inset-y-0 right-0 -z-1 w-full opacity-60 md:w-[64%] md:opacity-100">
+                    <div className="pointer-events-none absolute inset-y-0 right-0 -z-1 w-full opacity-40 md:w-[64%] md:opacity-100">
                         <img
                             className="size-full home-hero-artwork object-cover object-right"
                             src={criticalImages.home.src}
@@ -85,7 +86,7 @@ export default function HomePage() {
                             fetchPriority="high"
                         />
                     </div>
-                    <div className="mx-auto flex max-w-360 items-center px-page-gutter pt-8 pb-12 md:min-h-108 md:py-14 lg:min-h-116">
+                    <div className="mx-auto flex h-full max-w-360 items-center px-page-gutter pt-8 pb-12 md:min-h-108 md:py-14 lg:min-h-116">
                         <div className="md:max-w-[54%]">
                             <h1
                                 id="home-title"
@@ -96,12 +97,21 @@ export default function HomePage() {
                                 George
                             </h1>
                             <p className="m-0 text-[clamp(1.125rem,1.8vw,1.75rem)] leading-tight font-semibold tracking-[-.035em]">
-                                Senior Product & Design Engineer
+                                {site.jobTitle}
                             </p>
-                            <p className="mt-2 mb-0 max-w-112 text-[clamp(1rem,1.4vw,1.25rem)] leading-relaxed text-muted">
-                                I design and build products people love, the
-                                systems behind them, and the details users &amp;
-                                engineers interact with.
+                            <p className="mt-1 mb-0 text-sm leading-snug text-pretty text-muted">
+                                UI Engineering · Product Development · Design
+                                Systems
+                            </p>
+                            <p className="mt-4 mb-0 text-[clamp(1rem,1.4vw,1.25rem)] leading-snug font-semibold">
+                                Make it impossible to build the wrong thing.
+                            </p>
+                            <p className="mt-1 mb-0 max-w-128 text-[clamp(1rem,1.4vw,1.25rem)] leading-snug text-pretty text-muted">
+                                I build interfaces people enjoy using and the
+                                components and tools that help engineers build
+                                them well. I started in product design, moved
+                                into engineering, and have spent 13+ years
+                                connecting the two.
                             </p>
                         </div>
                     </div>
@@ -212,26 +222,28 @@ export default function HomePage() {
                 <section
                     id="capabilities"
                     aria-labelledby="design-systems-capability"
-                    className="mx-auto grid max-w-360 gap-8 px-page-gutter py-[clamp(3.75rem,9vw,7.5rem)] md:grid-cols-[minmax(15rem,.7fr)_minmax(0,1.3fr)]"
+                    className="mx-auto grid max-w-360 gap-8 px-page-gutter pt-[clamp(3.75rem,9vw,7.5rem)] pb-[clamp(1.875rem,4.5vw,3.75rem)] md:grid-cols-[minmax(15rem,.7fr)_minmax(0,1.3fr)]"
                 >
                     <div>
                         <p className="m-0 text-sm font-semibold text-violet">
-                            What I do
+                            Evidence
                         </p>
                         <h2
                             id="design-systems-capability"
                             className="mt-3 mb-0 text-section-title leading-none tracking-[-.05em]"
                         >
-                            Design Systems &amp; Component Libraries
+                            Design systems in practice
                         </h2>
                     </div>
                     <div className="border-t border-solid border-rule pt-5">
-                        <p className="m-0 max-w-3xl text-[clamp(1.125rem,2vw,1.5rem)] leading-snug">
-                            I build reusable UI systems that make both products
-                            and engineering teams faster: design tokens,
-                            theming, accessible components, interaction
-                            patterns, Storybook documentation, and
-                            production-ready component APIs.
+                        <p className="m-0 text-[clamp(1.125rem,2vw,1.5rem)] leading-snug">
+                            A design system’s architecture determines how well
+                            design decisions hold up as a product grows. Shared
+                            tokens and accessible interaction patterns keep the
+                            UI consistent and true to the design. Type-safe
+                            component APIs and Storybook examples give engineers
+                            a clear place to start when they build something
+                            new.
                         </p>
                         <dl className="mt-7 mb-0 grid gap-4 text-sm md:grid-cols-2">
                             <div className="border-t border-solid border-rule/70 pt-3">
@@ -239,8 +251,11 @@ export default function HomePage() {
                                     Fringe
                                 </dt>
                                 <dd className="mt-1 ml-0 text-muted">
-                                    ~40% faster development, better
-                                    Figma/production parity.
+                                    I architected and maintained the shared
+                                    React library. It reached 147+ documented
+                                    Storybook stories and 92% unit-test
+                                    coverage, and cut component development time
+                                    by about 40%.
                                 </dd>
                             </div>
                             <div className="border-t border-solid border-rule/70 pt-3">
@@ -248,8 +263,10 @@ export default function HomePage() {
                                     Clarvos
                                 </dt>
                                 <dd className="mt-1 ml-0 text-muted">
-                                    Scalable rebrand system + living Storybook
-                                    documentation.
+                                    I continued to own the UI system as
+                                    engineering manager and full-stack tech
+                                    lead, maintaining shared components, themes,
+                                    and Storybook docs through three rebrands.
                                 </dd>
                             </div>
                             <div className="border-t border-solid border-rule/70 pt-3">
@@ -279,6 +296,48 @@ export default function HomePage() {
                         >
                             See the design-systems work →
                         </a>
+                    </div>
+                </section>
+                <section
+                    aria-labelledby="how-i-work"
+                    className="mx-auto grid max-w-360 gap-8 px-page-gutter pt-[clamp(1.875rem,4.5vw,3.75rem)] pb-[clamp(3.75rem,9vw,7.5rem)] md:grid-cols-[minmax(15rem,.7fr)_minmax(0,1.3fr)]"
+                >
+                    <div>
+                        <h2
+                            id="how-i-work"
+                            className="mt-3 mb-0 text-section-title leading-none tracking-[-.05em]"
+                        >
+                            How I work
+                        </h2>
+                    </div>
+                    <div className="border-t border-solid border-rule pt-5">
+                        <div className="grid gap-4 text-[clamp(1.125rem,2vw,1.5rem)] text-pretty">
+                            <p className="m-0 leading-snug">
+                                I like getting involved while we’re still
+                                figuring out what people need. I talk with
+                                users, work through tradeoffs with designers and
+                                product managers, and build something we can put
+                                in front of people. Once it ships, I measure how
+                                it’s working and use what we learn to decide
+                                what to change next.
+                            </p>
+                            <p className="m-0 leading-snug">
+                                Of all the work I've done, UI engineering is
+                                still my favorite. I get to make an interaction
+                                clearer for the person using it and give the
+                                engineer building it a component they can trust.
+                            </p>
+                            <p className="m-0 leading-snug">
+                                In Creative Studio, that meant making the AI’s
+                                background work visible in the interface. I
+                                wanted people to know what was still running,
+                                when the system needed their input, and what
+                                they could change or retry.
+                            </p>
+                            <p className="m-0 leading-snug font-semibold">
+                                Make it impossible to build the wrong thing.
+                            </p>
+                        </div>
                     </div>
                 </section>
             </main>

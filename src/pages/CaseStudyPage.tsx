@@ -1,6 +1,7 @@
 import { ArrowLeft, Award, ExternalLink } from 'lucide-react'
 import SiteNav from '../components/SiteNav'
 import CaseVisual, { ProjectScreenshot } from '../components/CaseVisual'
+import CreativeStudioWorkflow from '../components/CreativeStudioWorkflow'
 import ProjectTechnologies from '../components/ProjectTechnologies'
 import projects from '../content/projects.json'
 
@@ -13,6 +14,12 @@ type LiveWork = {
 type DesignSystemContributionData = {
     paragraphs: string[]
     bullets: string[]
+}
+
+type NarrativeSection = {
+    title: string
+    body: string
+    subsections?: { title: string; body: string }[]
 }
 
 function BackToWork() {
@@ -121,7 +128,7 @@ export default function CaseStudyPage({
                         <ProjectTechnologies slug={project.slug} />
                     </div>
                 </header>
-                <div className="mt-10 mb-20 flex flex-col gap-10">
+                <div className="mt-6 mb-20 flex flex-col gap-10">
                     {project.keyDecisions?.length > 0 && (
                         <HighlightBox
                             slug={project.slug}
@@ -148,17 +155,49 @@ export default function CaseStudyPage({
                     slug={project.slug}
                     steps={project.steps}
                 />
-                <article className="my-10 grid grid-cols-2 gap-x-10.5 gap-y-6 compact:grid-cols-1">
-                    {project.sections.map(({ title, body }) => (
-                        <section key={title}>
-                            <h2 className="mt-0 mb-2 text-[clamp(1.4375rem,3vw,2.125rem)] leading-tight tracking-[-.04em]">
-                                {title}
-                            </h2>
-                            <p className="m-0 leading-snug text-muted">
-                                {body}
-                            </p>
-                        </section>
-                    ))}
+                <article className="my-10 flex flex-wrap gap-x-10.5 gap-y-6">
+                    {project.sections.map(
+                        ({ title, body, subsections }: NarrativeSection) => {
+                            const showWorkflow =
+                                project.slug === 'creative-studio' &&
+                                Boolean(subsections?.length)
+
+                            return (
+                                <section
+                                    key={title}
+                                    className={
+                                        showWorkflow
+                                            ? 'min-w-0 basis-full'
+                                            : 'max-w-full min-w-[calc(50%-5.25rem)] flex-1'
+                                    }
+                                >
+                                    <h2 className="mt-0 mb-2 text-[clamp(1.4375rem,3vw,2.125rem)] leading-tight tracking-[-.04em]">
+                                        {title}
+                                    </h2>
+                                    <p className="m-0 leading-snug text-muted">
+                                        {body}
+                                    </p>
+                                    {showWorkflow && <CreativeStudioWorkflow />}
+                                    {subsections && (
+                                        <div className="mt-6 grid gap-6">
+                                            {subsections.map(
+                                                ({ title, body }) => (
+                                                    <section key={title}>
+                                                        <h3 className="mt-0 mb-2 text-xl leading-tight tracking-tight">
+                                                            {title}
+                                                        </h3>
+                                                        <p className="m-0 leading-snug text-muted">
+                                                            {body}
+                                                        </p>
+                                                    </section>
+                                                )
+                                            )}
+                                        </div>
+                                    )}
+                                </section>
+                            )
+                        }
+                    )}
                 </article>
                 {project.slug === 'san-joaquin-matching-engine' && (
                     <section
