@@ -1,7 +1,7 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import ReactConfetti from 'react-confetti'
-import { ArrowRight, Gift, RotateCcw, ShoppingBag, X } from 'lucide-react'
+import { ArrowRight, Gift, RotateCcw, ShoppingBag } from 'lucide-react'
 import doorDashLogo from '../assets/img/case-studies/gifting/doordash-logo.png'
 import GiftWrapReveal from './GiftWrapReveal'
 import giftCard from '../assets/img/case-studies/gifting/gift-card-clean.webp'
@@ -101,7 +101,6 @@ export default function GiftingExperienceDemo() {
     const [celebrationReady, setCelebrationReady] = useState(false)
     const [frameSize, setFrameSize] = useState({ height: 0, width: 0 })
     const [reduceMotion, setReduceMotion] = useState(false)
-    const closeButtonRef = useRef<HTMLButtonElement>(null)
     const dialogRef = useRef<HTMLDivElement>(null)
     const frameRef = useRef<HTMLDivElement>(null)
     const giftButtonRef = useRef<HTMLButtonElement>(null)
@@ -487,15 +486,13 @@ export default function GiftingExperienceDemo() {
                             tabIndex={-1}
                         >
                             <button
-                                ref={closeButtonRef}
-                                className={`absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-[#f2eafd] text-[#58227a] transition-opacity duration-200 focus-visible:outline-[#32104e] motion-reduce:transition-none [&>svg]:size-4.5 ${closeIsAvailable ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                                className="sr-only"
                                 type="button"
                                 onClick={closeGift}
                                 aria-hidden={!closeIsAvailable}
                                 tabIndex={closeIsAvailable ? 0 : -1}
                             >
-                                <X aria-hidden="true" />
-                                <span className="sr-only">Close gift</span>
+                                Close gift
                             </button>
                             <div
                                 className={`absolute inset-0 transition-transform duration-850 ease-[cubic-bezier(.65,0,.35,1)] [transform-style:preserve-3d] motion-reduce:transition-none ${stage === 'reveal' || stage === 'redeemed' ? '[transform:rotateY(180deg)]' : ''}`}
