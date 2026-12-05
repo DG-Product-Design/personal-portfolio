@@ -111,6 +111,7 @@ export default function GiftingExperienceDemo() {
     const marketplaceIsHidden = stage === 'idle' || hasDialog
     const isRedeemed = stage === 'redeemed'
     const giftIsUnread = stage === 'notifying' || stage === 'ready'
+    const closeIsAvailable = stage !== 'celebration' || celebrationReady
     const artworkIsLoading = artworkStatus === 'loading' && !reduceMotion
 
     useEffect(() => {
@@ -254,6 +255,7 @@ export default function GiftingExperienceDemo() {
         hasInteractedRef.current = true
         setStage('idle')
     }
+    const closeGift = () => setStage('ready')
     const openGift = () => {
         hasInteractedRef.current = true
         setStage('celebration')
@@ -483,6 +485,15 @@ export default function GiftingExperienceDemo() {
                             }
                             tabIndex={-1}
                         >
+                            <button
+                                className="sr-only"
+                                type="button"
+                                onClick={closeGift}
+                                aria-hidden={!closeIsAvailable}
+                                tabIndex={closeIsAvailable ? 0 : -1}
+                            >
+                                Close gift
+                            </button>
                             <div
                                 className={`absolute inset-0 transition-transform duration-850 ease-[cubic-bezier(.65,0,.35,1)] [transform-style:preserve-3d] motion-reduce:transition-none ${stage === 'reveal' || stage === 'redeemed' ? '[transform:rotateY(180deg)]' : ''}`}
                             >
